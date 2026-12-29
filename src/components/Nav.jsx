@@ -1,144 +1,59 @@
-import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import "./Nav.css";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#engineer", label: "Engineer" },
-  { href: "#oovra", label: "Oovra" },
-  { href: "#photography", label: "Photography" },
-  { href: "#services", label: "Services" },
-  { href: "#contact", label: "Contact" },
+  ["/#work", "Work"],
+  ["/ai-lab/", "AI Lab"],
+  ["/#services", "Services"],
+  ["/#about", "About"],
 ];
 
-export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Highlight whichever section is crossing the middle of the viewport.
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const ids = ["top", ...links.map((l) => l.href.slice(1))];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id === "top" ? "" : entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
+export function Monogram() {
   return (
-    <>
-      <header className={`nav ${scrolled ? "scrolled" : ""}`}>
-        <div className="nav-inner">
-          <a
-            href="#top"
-            className="nav-logo"
-            aria-label="Jonny Porter — back to top"
-            data-cursor
-            data-cursor-text="Top"
-          >
-            <Logo />
-          </a>
-          <nav className="nav-links" aria-label="Sections">
-            {links.map((l) => {
-              const isActive = active === l.href.slice(1);
-              return (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className={isActive ? "active" : ""}
-                  aria-current={isActive ? "true" : undefined}
-                  data-cursor
-                >
-                  <span>{l.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-          <a
-            href="#contact"
-            className="nav-cta"
-            data-cursor
-            data-cursor-text="Say Hi"
-          >
-            Let's Talk
-          </a>
-          <button
-            className="nav-toggle"
-            onClick={() => setOpen((s) => !s)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </header>
-
-      <div
-        id="mobile-menu"
-        className={`nav-mobile ${open ? "open" : ""}`}
-        inert={!open}
-      >
-        <nav className="nav-mobile-inner" aria-label="Sections">
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              style={{ "--i": i }}
-              onClick={() => setOpen(false)}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </>
+    <a className="monogram" href="/" aria-label="Jonny Porter home">
+      <svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true">
+        <path d="M12 3h16l-4 22c-1.5 8-6 12-15 12H0l2-10h6c3 0 4.4-1 5-4l2-10h-5zM31 3h16c10 0 13 5 11 14-1.5 7-6 11-15 11h-5l-2 9H25zm10 9-1.4 7h4c2.3 0 3.8-1.4 4.2-3.8.4-2.1-.5-3.2-3-3.2z" fillRule="evenodd" />
+        <circle cx="53" cy="33" r="5" fill="var(--orange)" />
+      </svg>
+    </a>
   );
 }
 
-function Logo() {
+export default function Nav({ page }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   return (
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
-      <circle cx="20" cy="20" r="11" stroke="url(#nav-logo-g)" strokeWidth="1.5" />
-      <circle cx="20" cy="20" r="3" fill="url(#nav-logo-g)" />
-      <defs>
-        <linearGradient id="nav-logo-g" x1="0" y1="0" x2="40" y2="40">
-          <stop offset="0%" stopColor="#ff6b35" />
-          <stop offset="50%" stopColor="#ffd166" />
-          <stop offset="100%" stopColor="#5fc9f8" />
-        </linearGradient>
-      </defs>
-    </svg>
+    <header className="mast" id="top" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <div className="wrap mast-inner">
+        <Monogram />
+        <button className="nav-toggle js-control" ref={toggle} aria-controls="nav"
+          aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
+          onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="nav" aria-label="Main" className={open ? "expanded" : ""}>
+          {links.map(([href, label]) => (
+            <a key={href} href={href} aria-current={page.path === href ? "page" : undefined}
+              onClick={() => setOpen(false)}>{label}</a>
+          ))}
+        </nav>
+        <a className="btn dark nav-contact" href="#contact" onClick={() => setOpen(false)}>
+          Let’s talk <ArrowUpRight size={18} />
+        </a>
+      </div>
+    </header>
   );
 }

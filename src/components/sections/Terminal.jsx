@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Terminal as TerminalIcon } from "lucide-react";
+import { businessEmail } from "../../content.mjs";
 import { BUGS, Bug, useBugHunt } from "../BugHunt.jsx";
 import { scrollToId, useInView, usePrefersReducedMotion } from "../../lib/hooks.js";
 
@@ -17,7 +18,7 @@ const SCRIPT = [
   { out: "  ✓  flows › critical path, top to tail (11.0s)", color: "green" },
   { out: "  ↳  all green, no flakes today", color: "accent" },
   { out: "", color: "dim" },
-  { out: "  your turn — type `help`", color: "dim" },
+  { out: "  your turn, type `help`", color: "dim" },
 ];
 
 const CHIPS = ["help", "whoami", "stack", "bugs", "sudo hire jonny"];
@@ -126,7 +127,7 @@ export default function Terminal() {
 
     if (cmd === "whoami") {
       return reply(
-        out("Jonny Porter — QA Engineer @ Bonterra, photographer, founder of Oovra."),
+        out("Jonny Porter, QA Engineer @ Bonterra, photographer, founder of Oovra."),
         out("Meridian, Idaho. Notices the small stuff.", "dim")
       );
     }
@@ -162,7 +163,7 @@ export default function Terminal() {
           : out(`  ·  ${b.code}  still loose ${b.hint}`, "dim")
       );
       return reply(
-        out(`${found.length}/${BUGS.length} filed. They're hiding on this page; click one to squash it.`),
+        out(`${found.length}/${BUGS.length} filed. They're hiding around the site. Click one to squash it.`),
         ...rows,
         ...(found.length ? [out("  `bugs --reset` releases them again", "dim")] : [])
       );
@@ -174,14 +175,14 @@ export default function Terminal() {
     }
 
     if (["shoot", "photo", "photos", "camera", "viewfinder"].includes(cmd)) {
-      scrollToId("photography");
+      window.location.href = "/photography/#camera";
       return reply(out("opening viewfinder…", "accent"));
     }
 
     if (["contact", "email", "mail", "hire"].includes(cmd)) {
       return reply(
-        out("jonny@oovra.net", "accent"),
-        out("or `cd contact` — there's a form down there", "dim")
+        out(businessEmail, "accent"),
+        out("or try `cd contact` for project inquiries", "dim")
       );
     }
 
@@ -192,7 +193,9 @@ export default function Terminal() {
     if (cmd.startsWith("cd ")) {
       const target = cmd.slice(3).replace(/[#/.~\s]/g, "");
       if (SECTIONS.includes(target)) {
-        scrollToId(target);
+        if (target === "photography") window.location.href = "/photography/";
+        else if (target === "engineer" || target === "contact") scrollToId(target);
+        else window.location.href = "/#" + target;
         return reply(out(`→ ${target}/`, "accent"));
       }
       return reply(out(`cd: no such section: ${input.slice(3)}. try \`ls\``));

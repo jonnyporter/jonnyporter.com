@@ -15,10 +15,10 @@ import "./BugHunt.css";
  * small tracker (and in the terminal via the `bugs` command).
  */
 export const BUGS = [
-  { id: "kpi", code: "BUG-001", title: "Infinity is not a measurable KPI", hint: "near the hero stats" },
-  { id: "machine", code: "BUG-002", title: "Works on my machine", hint: "on the terminal window" },
-  { id: "lens", code: "BUG-003", title: "Literal bug on the lens", hint: "inside the viewfinder" },
-  { id: "staging", code: "BUG-004", title: "Escaped from the staging environment", hint: "around the booking cards" },
+  { id: "kpi", code: "BUG-001", title: "Caught off the clock", hint: "by the photo on the homepage" },
+  { id: "machine", code: "BUG-002", title: "Works on my machine", hint: "in the QA services terminal" },
+  { id: "lens", code: "BUG-003", title: "Literal bug on the lens", hint: "inside the photography viewfinder" },
+  { id: "staging", code: "BUG-004", title: "Escaped from the staging environment", hint: "around photography sessions" },
   { id: "backlog", code: "BUG-005", title: "Buried at the bottom of the backlog", hint: "down in the footer" },
 ];
 
@@ -197,7 +197,7 @@ export function BugTracker() {
             </div>
           ) : (
             <div className="bug-panel-foot">
-              <p>{total - found.length} still crawling around this page.</p>
+              <p>{total - found.length} still crawling around this site.</p>
             </div>
           )}
           <button type="button" className="bug-reset" onClick={reset} data-cursor>

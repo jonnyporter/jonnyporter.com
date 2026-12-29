@@ -261,19 +261,11 @@ export default function Viewfinder() {
   );
 
   return (
-    <section id="photography" className="vf">
+    <section id="camera" className="vf">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">02 · The Photographer</span>
-          <h2 className="section-title">
-            Don't take my word for it.{" "}
-            <span className="serif-italic gradient-text">Take the shot.</span>
-          </h2>
-          <p className="section-lede">
-            No wall of photos here. Instead, a camera. This lake is drawn live
-            in your browser and reacts to light the way a real one does. Dial
-            in the exposure like I would on location, then press the shutter.
-          </p>
+          <h2>Try the camera<span className="period" /></h2>
+          <p>My exposure simulator draws a mountain lake in your browser. Change the light, aperture, shutter speed and ISO, then press the shutter to compare shots.</p>
         </Reveal>
 
         <Reveal className="vf-rig">

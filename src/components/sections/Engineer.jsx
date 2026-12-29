@@ -52,7 +52,7 @@ function Pipeline() {
           setTimeout(() => {
             setDone((d) => [...d, i]);
             if (i === STAGES.length - 1) {
-              timers.push(setTimeout(start, 2500));
+              setActive(-1);
             }
           }, acc)
         );
@@ -144,7 +144,7 @@ const TIMELINE = [
   {
     company: "Bonterra",
     role: "QA Engineer",
-    range: "Jun 2025 – Now",
+    range: "Jun 2025 to present",
     location: "Remote",
     note: "Playwright + TypeScript on a modern web stack, with GitHub Actions doing the heavy lifting around CI. The work itself stays inside the building.",
     tag: "current",
@@ -184,18 +184,8 @@ export default function Engineer() {
     <section id="engineer" className="engineer">
       <div className="container">
         <Reveal className="section-head">
-          <span className="eyebrow">01 · The Engineer</span>
-          <h2 className="section-title">
-            Five years writing the tests
-            <br />
-            <span className="serif-italic gradient-text-cool">
-              other people forgot to.
-            </span>
-          </h2>
-          <p className="section-lede">
-            Most of my day job is figuring out how to run more tests, more
-            often, in less time — without losing the signal in the noise.
-          </p>
+          <h2>Test bench<span className="period" /></h2>
+          <p>Try this simulated test run and release pipeline. Type “help” in the terminal for commands, or “bugs” for a little QA challenge around the site.</p>
         </Reveal>
 
         <div className="engineer-grid">
@@ -243,9 +233,9 @@ export default function Engineer() {
           </div>
         </div>
 
-        <div className="timeline-block">
+        <div className="timeline-block" id="experience">
           <Reveal as="h3" className="block-title">
-            The road so far
+            My QA background
           </Reveal>
           <ol className="timeline">
             {TIMELINE.map((t, i) => (
@@ -261,9 +251,7 @@ export default function Engineer() {
                 <div className="timeline-meta">
                   <span className="timeline-range">
                     {t.range}
-                    {t.tag === "current" && (
-                      <span className="timeline-pill">Now</span>
-                    )}
+
                   </span>
                   <span className="timeline-loc">{t.location}</span>
                 </div>

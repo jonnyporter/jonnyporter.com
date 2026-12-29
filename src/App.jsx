@@ -1,60 +1,46 @@
 import React from "react";
 import Nav from "./components/Nav.jsx";
-import Cursor from "./components/Cursor.jsx";
-import ScrollProgress from "./components/ScrollProgress.jsx";
-import Marquee from "./components/Marquee.jsx";
-import Footer from "./components/Footer.jsx";
-import { BugHuntProvider, BugTracker } from "./components/BugHunt.jsx";
 import Hero from "./components/sections/Hero.jsx";
-import About from "./components/sections/About.jsx";
-import Engineer from "./components/sections/Engineer.jsx";
-import Oovra from "./components/sections/Oovra.jsx";
-import Viewfinder from "./components/sections/Viewfinder.jsx";
-import Services from "./components/sections/Services.jsx";
+import Work from "./components/Work.jsx";
+import Lab from "./components/Lab.jsx";
+import About, { Services } from "./components/sections/About.jsx";
 import Contact from "./components/sections/Contact.jsx";
+import Footer from "./components/Footer.jsx";
+import Details from "./components/Details.jsx";
+import { BugHuntProvider, BugTracker } from "./components/BugHunt.jsx";
+import "./styles/pages.css";
 
-export default function App() {
+// Only load the camera and the QA playground on pages that use them.
+export async function extraFor(page) {
+  if (page.kind === "calculator") return (await import("./components/Calculator.jsx")).default;
+  if (page.kind === "photography") return (await import("./components/Photography.jsx")).default;
+  if (page.slug === "qa-automation") return (await import("./components/sections/Engineer.jsx")).default;
+  return null;
+}
+
+function Content({ page, Extra }) {
+  switch (page.kind) {
+    case "home": return <><Hero /><Work /><Lab /><Services /><About /></>;
+    case "lab": return <Lab standalone />;
+    case "calculator":
+    case "photography": return <Extra />;
+    case "project":
+    case "service": return <Details page={page} Extra={Extra} />;
+    default: return <section className="wrap slice">
+      <h1>Page not found<span className="period" /></h1>
+      <a href="/" className="text-cta">Back to Jonny’s portfolio</a>
+    </section>;
+  }
+}
+
+export default function App({ page, Extra }) {
   return (
     <BugHuntProvider>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Cursor />
-      <ScrollProgress />
-      <Nav />
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Nav page={page} />
       <main id="main">
-        <Hero />
-        <Marquee
-          items={[
-            "Playwright",
-            "TypeScript",
-            "GitHub Actions",
-            "TestRail",
-            "Oovra Studio",
-            "AI Integration",
-            "Photography",
-            "On Location",
-          ]}
-        />
-        <About />
-        <Engineer />
-        <Oovra />
-        <Marquee
-          variant="reverse"
-          items={[
-            "Portraits",
-            "Events",
-            "Lifestyle",
-            "Street",
-            "Brand",
-            "Editorial",
-            "Now Booking",
-            "Idaho + Travel",
-          ]}
-        />
-        <Viewfinder />
-        <Services />
-        <Contact />
+        <Content page={page} Extra={Extra} />
+        <Contact page={page} />
       </main>
       <Footer />
       <BugTracker />

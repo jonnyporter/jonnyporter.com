@@ -4,3 +4,7 @@ ignore.txt
 /node_modules
 /.claude
 .DS_Store
+
+/.vercel
+.env
+.env.local

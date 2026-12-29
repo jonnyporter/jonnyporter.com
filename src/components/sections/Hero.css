@@ -1,353 +1,129 @@
 .hero {
+  isolation: isolate;
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: 6.5rem 0 4.5rem;
+  border-bottom: 1px solid var(--ink);
   overflow: hidden;
 }
-
-/* Painted instantly; the WebGL scene fades in over it once it has loaded. */
-.hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 46% 42% at 72% 46%, rgba(255, 209, 102, 0.16), transparent 70%),
-    radial-gradient(ellipse 70% 26% at 68% 50%, rgba(255, 107, 53, 0.13), transparent 70%),
-    radial-gradient(ellipse 60% 60% at 82% 58%, rgba(95, 201, 248, 0.08), transparent 70%),
-    #0a0a0f;
+.hero-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(680px, 54vw, 920px);
+  padding-block: clamp(44px, 4vw, 84px) clamp(100px, 7.9vw, 140px);
 }
-
-.hero-canvas {
+.art {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 1.4s var(--ease-out);
-}
-
-.hero-canvas.ready { opacity: 1; }
-
-.hero-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  z-index: -1;
+  bottom: 0;
+  right: 0;
+  width: 79vw;
+  max-width: 1370px;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(10, 10, 15, 0.78) 0%, rgba(10, 10, 15, 0.35) 42%, transparent 62%),
-    radial-gradient(ellipse at 62% 50%, transparent 35%, var(--bg) 96%),
-    linear-gradient(180deg, transparent 62%, var(--bg) 100%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-/* Entrance: pure CSS so the prerendered hero animates before JS arrives. */
-.hero-rise {
-  animation: hero-rise 0.9s var(--ease-out) both;
-  animation-delay: calc(80ms + var(--i, 0) * 85ms);
-}
-
-@keyframes hero-rise {
-  from { opacity: 0; translate: 0 26px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(20, 20, 30, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-dim);
-  margin-bottom: 1.75rem;
-  letter-spacing: 0.05em;
-}
-
-.hero-title {
-  font-size: clamp(2.5rem, min(7.6vw, 11.5vh), 6.5rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  color: var(--text);
-  margin: 0 0 2rem;
-  max-width: 16ch;
-  text-wrap: initial;
-}
-
-.hero-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.3em;
-}
-
-.hero-word { display: inline-block; }
-
-/* Italic serifs overhang their box; give the gradient/clip room. */
-.hero-word.serif-italic { padding-right: 0.06em; }
-
-.hero-meta {
-  margin-bottom: 2.25rem;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.hero-role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  letter-spacing: 0.03em;
-}
-
-.hero-role-label {
-  color: var(--text-dim);
-  flex-shrink: 0;
-}
-
-/* Every role is stacked in the same grid cell. That keeps them in normal
-   flow, so the row has a real text baseline to line up with "Currently:"
-   and is always as wide as the longest role (nothing shifts as they rotate). */
-.hero-role-rotator {
   display: grid;
-  min-width: 0;
 }
-
-.hero-role-item {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-  color: var(--accent);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.6em);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out),
-    visibility 0s linear 0.5s;
+.art .print { grid-area: 1 / 1; }
+.art .print + .print { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .art .print:first-child { animation: develop .48s ease-out; }
 }
-
-.hero-role-item.active {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  transition-delay: 0s;
+@keyframes develop {
+  from { filter: contrast(.78) brightness(1.12); }
+  to { filter: none; }
 }
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: clamp(2.25rem, 5vh, 3.5rem);
-}
-
-.hero-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  border: 1px solid transparent;
-  transition: background 0.3s var(--ease-out), color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out),
-    box-shadow 0.3s var(--ease-out);
-}
-
-.hero-btn svg:last-child:not(:first-child) {
-  transition: transform 0.3s var(--ease-out);
-}
-
-.hero-btn:hover svg:last-child:not(:first-child) {
-  transform: translate(2px, 2px);
-}
-
-.hero-btn.primary {
-  background: var(--text);
-  color: var(--bg);
-  box-shadow: 0 8px 24px rgba(255, 107, 53, 0.25);
-}
-
-.hero-btn.primary:hover {
-  background: var(--accent);
-  color: var(--bg);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(255, 107, 53, 0.4);
-}
-
-.hero-btn.ghost {
-  background: rgba(20, 20, 30, 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.hero-btn.ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.hero-stats {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 2.5rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--border);
-  width: fit-content;
-}
-
-.hero-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.hero-stat-val {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  background: var(--gradient-warm);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  line-height: 1;
-}
-
-.hero-stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* BUG-001 strolls along the rule above the stats. */
-.hero-bug {
-  top: -12px;
-  right: 14%;
-  --bug-tilt: 82deg;
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.hero-scroll-bar {
+.print {
   display: block;
-  width: 1px;
-  height: 44px;
-  background: var(--border-strong);
-  position: relative;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, black 28%), linear-gradient(transparent, black 1.5%);
+  mask-composite: intersect;
+}
+.intro { width: fit-content; }
+.available { display: flex; gap: 13px; align-items: center; }
+.available::before {
+  content: "";
+  background: var(--orange);
+  border-radius: 100%;
+  height: 9px;
+  width: 9px;
+  box-shadow: 0 0 0 4px #f6471820;
+  margin-left: 4px;
+}
+.intro h1 {
+  font-size: clamp(100px, 11.35vw, 198px);
+  line-height: .99;
+  letter-spacing: -.017em;
+  margin: .14em 0 .15em -.018em;
+  width: max-content;
+  transform: scaleX(1.05);
+  transform-origin: left;
+}
+.period {
+  display: inline-block;
+  margin-left: .036em;
+  width: .16em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: scaleX(.935);
+}
+.intro p {
+  font-size: clamp(18px, 1.45vw, 24px);
+  max-width: min(37vw, 23em);
+  letter-spacing: -.024em;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+.intro p strong { font-weight: 670; }
+.intro .btn.outline:not(:hover) { background: var(--paper); }
+.intro .actions { margin-top: clamp(26px, 2.1vw, 40px); }
+.hometown, .editions {
+  position: absolute;
+  bottom: clamp(24px, 2.2vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hometown { left: 0; height: 42px; }
+.editions {
+  right: var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 60px;
+  border: 1px solid var(--ink);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: .03em;
   overflow: hidden;
 }
-
-.hero-scroll-bead {
-  position: absolute;
-  left: -1px;
-  top: 0;
-  width: 3px;
-  height: 12px;
-  background: var(--accent);
-  border-radius: 2px;
-  animation: bead 2.2s ease-in-out infinite;
+.editions button { width: 45px; height: 44px; display: grid; place-items: center; }
+.editions button:focus-visible { outline-offset: -5px; border-radius: 50%; }
+.editions button:hover { color: var(--rust); }
+.editions i { font-style: normal; color: var(--rust); }
+@media (min-width: 1800px) {
+  .hero { max-width: 1800px; margin-inline: auto; }
+  .hero-inner { width: 1480px; }
+  .editions { right: 7%; }
 }
-
-@keyframes bead {
-  0% { transform: translateY(-100%); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translateY(44px); opacity: 0; }
+@media (max-width: 1100px) and (min-width: 701px) {
+  .hero-inner { min-height: 64vw; padding: 5vw 0 10vw; }
+  .intro p { font-size: 17px; max-width: 38vw; }
+  .intro h1 { font-size: 11.6vw; margin-block: .22em; }
+  .art { width: 84vw; right: -4%; }
+  .intro .actions { gap: 10px; }
+  .intro .btn { padding-inline: 17px; font-size: 14px; }
+  .hometown, .editions { bottom: 2vw; }
 }
-
-@media (max-width: 900px) {
-  .hero-backdrop {
-    background:
-      radial-gradient(ellipse 80% 34% at 50% 42%, rgba(255, 209, 102, 0.13), transparent 70%),
-      radial-gradient(ellipse 100% 22% at 50% 46%, rgba(255, 107, 53, 0.12), transparent 70%),
-      #0a0a0f;
-  }
-  .hero-vignette {
-    background:
-      radial-gradient(ellipse at 50% 45%, rgba(10, 10, 15, 0.5) 25%, var(--bg) 95%),
-      linear-gradient(180deg, transparent 60%, var(--bg) 100%);
-  }
-}
-
 @media (max-width: 700px) {
-  .hero {
-    min-height: auto;
-    padding: 7.5rem 0 5rem;
-  }
-  /* The status line wraps to two rows here, so it stops being a pill. */
-  .hero-eyebrow {
-    font-size: 0.68rem;
-    line-height: 1.5;
-    border-radius: 1.1rem;
-    padding: 0.55rem 0.9rem;
-  }
-  .hero-stats {
-    gap: 1rem;
-    width: 100%;
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-  }
-  .hero-stat-val { font-size: 1.6rem; }
-  .hero-stat-label {
-    font-size: 0.6rem;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-  .hero-scroll { display: none; }
+  .hero-inner { min-height: auto; padding: 30px 0 0; }
+  .intro h1 { font-size: min(23vw, 125px); margin-block: .2em .16em; }
+  .intro p { max-width: 26em; font-size: clamp(16px, 4.4vw, 20px); }
+  .intro .actions { gap: 10px; margin-top: 22px; }
+  .intro .btn { padding-inline: clamp(13px, 4vw, 22px); font-size: clamp(13px, 3.5vw, 16px); gap: 9px; }
+  .hometown { display: none; }
+  .art { position: relative; width: 137%; margin: 15px 0 0 -37%; }
+  .editions { right: auto; left: var(--edge); bottom: 22px; }
 }
 
-/* Very narrow phones: keep "Currently: <role>" on a single line. */
-@media (max-width: 350px) {
-  .hero-role {
-    font-size: 0.78rem;
-    letter-spacing: 0;
-    column-gap: 0.5rem;
-  }
-}
-
-/* Short laptop screens: tighten up so the stats stay above the fold. */
-@media (max-height: 760px) and (min-width: 701px) {
-  .hero { padding: 5.25rem 0 2.5rem; }
-  .hero-eyebrow { margin-bottom: 1.25rem; }
-  .hero-title {
-    font-size: clamp(2.5rem, min(7.6vw, 10.5vh), 6.5rem);
-    margin-bottom: 1.25rem;
-  }
-  .hero-meta { margin-bottom: 1.5rem; }
-  .hero-actions { margin-bottom: 1.75rem; }
-  .hero-stats { padding-top: 1.25rem; }
-  .hero-scroll { display: none; }
+@media (max-width: 370px) {
+  .intro .actions .btn { padding-inline: 10px; font-size: 13px; gap: 6px; }
+  .intro .actions { gap: 7px; }
 }
